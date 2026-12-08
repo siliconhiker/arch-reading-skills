@@ -7,7 +7,7 @@
 https://github.com/user-attachments/assets/1abe137d-5dd1-46b5-b766-40f239380d6c
 
 <p align="center"><sub>51 秒演示 <code>daily-papers</code>：抓取 → 打分（关键词 + CCF 分级）→ 点评，数字和推荐都来自一次真实的 7 天运行。用 Remotion 制作。
-⬇ <a href="https://github.com/BeenLi/arch-reading-skills/raw/main/media/daily-papers-demo.mp4">下载 mp4</a></sub></p>
+⬇ <a href="https://github.com/siliconhiker/arch-reading-skills/raw/main/media/daily-papers-demo.mp4">下载 mp4</a></sub></p>
 
 | Skill | 一句话 |
 |---|---|
@@ -66,18 +66,18 @@ brew install --cask drawio
 
 ```bash
 # 1. skills CLI：把每个 skill 复制到 ~/.claude/skills；之后用 `npx skills update -g` 更新
-npx skills add BeenLi/arch-reading-skills -g -a claude-code
+npx skills add siliconhiker/arch-reading-skills -g -a claude-code
 ```
 
 ```bash
 # 2. Claude Code plugin：在 Claude Code 里运行；skill 名会带上插件前缀（arch-reading:paper-reader）
-/plugin marketplace add BeenLi/arch-reading-skills
+/plugin marketplace add siliconhiker/arch-reading-skills
 /plugin install arch-reading@arch-reading-skills
 ```
 
 ```bash
 # 3. git clone + 软链接，适合开发：仓库里的改动立即生效
-git clone https://github.com/BeenLi/arch-reading-skills.git && cd arch-reading-skills
+git clone https://github.com/siliconhiker/arch-reading-skills.git && cd arch-reading-skills
 mkdir -p ~/.claude/skills
 for d in paper-reader concept-notes daily-papers paper-to-zotero book-reader repo-reader repo-learning-path arch-concept-doc chip-product-doc verilog-diagram gpt-image-bridge; do
   ln -sfn "$PWD/skills/$d" "$HOME/.claude/skills/$d"
@@ -99,7 +99,7 @@ npx skills add Agents365-ai/drawio-skill -g -a claude-code -y
 只想装画图相关的 skill、不要整个仓库时，用 `--skill` 挑选：
 
 ```bash
-npx skills add BeenLi/arch-reading-skills -g -a claude-code --skill verilog-diagram gpt-image-bridge -y
+npx skills add siliconhiker/arch-reading-skills -g -a claude-code --skill verilog-diagram gpt-image-bridge -y
 ```
 
 | 用到的视图 | 需要 |
@@ -352,7 +352,7 @@ PDF / EPUB / MOBI / TXT 按页或按章提取，分批提炼知识点，输出�
 画一张这个系统的示意图
 ```
 
-经 [`codex` CLI](https://github.com/openai/codex) 用你的 ChatGPT 登录调用 GPT Image，不需要 API key。每张图都消耗 ChatGPT 额度、要几分钟，所以 agent 先列出计划生成的图片，等你同意再生成。装了它时，`verilog-diagram` 会用它出可选的构图草图。导入自 [BeenLi/gpt-image-bridge](https://github.com/BeenLi/gpt-image-bridge)，它 fork 自 [oakplank/gpt-image-bridge](https://github.com/oakplank/gpt-image-bridge)（MIT）。
+经 [`codex` CLI](https://github.com/openai/codex) 用你的 ChatGPT 登录调用 GPT Image，不需要 API key。每张图都消耗 ChatGPT 额度、要几分钟，所以 agent 先列出计划生成的图片，等你同意再生成。装了它时，`verilog-diagram` 会用它出可选的构图草图。导入自 [siliconhiker/gpt-image-bridge](https://github.com/siliconhiker/gpt-image-bridge)，它 fork 自 [oakplank/gpt-image-bridge](https://github.com/oakplank/gpt-image-bridge)（MIT）。
 
 ## 仓库结构
 
