@@ -7,7 +7,7 @@ Claude Code skills for computer-architecture (multicore, cache and memory hierar
 https://github.com/user-attachments/assets/1abe137d-5dd1-46b5-b766-40f239380d6c
 
 <p align="center"><sub>51-second demo of <code>daily-papers</code>: fetch → score (keywords + CCF tiers) → review, using numbers and picks from a real 7-day run. Made with Remotion.
-⬇ <a href="https://github.com/BeenLi/arch-reading-skills/raw/main/media/daily-papers-demo.mp4">Download mp4</a></sub></p>
+⬇ <a href="https://github.com/siliconhiker/arch-reading-skills/raw/main/media/daily-papers-demo.mp4">Download mp4</a></sub></p>
 
 | Skill | What it does |
 |---|---|
@@ -66,18 +66,18 @@ Install the skills one of three ways:
 
 ```bash
 # 1. skills CLI: copies each skill into ~/.claude/skills; update later with `npx skills update -g`
-npx skills add BeenLi/arch-reading-skills -g -a claude-code
+npx skills add siliconhiker/arch-reading-skills -g -a claude-code
 ```
 
 ```text
 # 2. Claude Code plugin: run inside Claude Code; skill names get the plugin prefix (arch-reading:paper-reader)
-/plugin marketplace add BeenLi/arch-reading-skills
+/plugin marketplace add siliconhiker/arch-reading-skills
 /plugin install arch-reading@arch-reading-skills
 ```
 
 ```bash
 # 3. git clone + symlinks, for development: changes in the repo take effect immediately
-git clone https://github.com/BeenLi/arch-reading-skills.git && cd arch-reading-skills
+git clone https://github.com/siliconhiker/arch-reading-skills.git && cd arch-reading-skills
 mkdir -p ~/.claude/skills
 for d in paper-reader concept-notes daily-papers paper-to-zotero book-reader repo-reader repo-learning-path arch-concept-doc chip-product-doc verilog-diagram gpt-image-bridge; do
   ln -sfn "$PWD/skills/$d" "$HOME/.claude/skills/$d"
@@ -99,7 +99,7 @@ npx skills add Agents365-ai/drawio-skill -g -a claude-code -y
 To install only the diagram skills instead of the whole repository, pick them with `--skill`:
 
 ```bash
-npx skills add BeenLi/arch-reading-skills -g -a claude-code --skill verilog-diagram gpt-image-bridge -y
+npx skills add siliconhiker/arch-reading-skills -g -a claude-code --skill verilog-diagram gpt-image-bridge -y
 ```
 
 | View | Needs |
@@ -352,7 +352,7 @@ Four views: a paper-style architecture diagram (default; the agent reads the cod
 Generate an illustration of this system
 ```
 
-Calls GPT Image through the [`codex` CLI](https://github.com/openai/codex) with your ChatGPT login, no API key. Every image uses ChatGPT quota and takes minutes, so the agent lists the planned images and waits for a yes first. `verilog-diagram` uses it, when installed, for an optional layout sketch. Imported from [BeenLi/gpt-image-bridge](https://github.com/BeenLi/gpt-image-bridge), a fork of [oakplank/gpt-image-bridge](https://github.com/oakplank/gpt-image-bridge) (MIT).
+Calls GPT Image through the [`codex` CLI](https://github.com/openai/codex) with your ChatGPT login, no API key. Every image uses ChatGPT quota and takes minutes, so the agent lists the planned images and waits for a yes first. `verilog-diagram` uses it, when installed, for an optional layout sketch. Imported from [siliconhiker/gpt-image-bridge](https://github.com/siliconhiker/gpt-image-bridge), a fork of [oakplank/gpt-image-bridge](https://github.com/oakplank/gpt-image-bridge) (MIT).
 
 ## Repository layout
 

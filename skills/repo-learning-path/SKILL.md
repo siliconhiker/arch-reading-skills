@@ -34,7 +34,7 @@ python3 -c "import playwright"
 
 - **diagram-design 或 Playwright 缺失**：一般软件的架构图、流程图、时序图默认用它画，缺了导不出 PNG。把安装命令告诉用户：`npx skills add cathrynlavery/diagram-design -g -a claude-code`，以及 `python3 -m pip install --user playwright && python3 -m playwright install chromium`，用户同意后才代为执行；不装时这类图退回 drawio-skill。
 - **drawio-skill 缺失**：diagram-design 不可用时没有退回路线，drawio 图的 `validate.py` 也跑不了。告诉用户：`npx skills add Agents365-ai/drawio-skill -g -a claude-code -y`，同样等用户同意。
-- **verilog-diagram 缺失**（它和本 skill 在同一个仓库 arch-reading-skills 里）：硬件结构图画不了。告诉用户：`npx skills add BeenLi/arch-reading-skills -g -a claude-code`，同样等用户同意。
+- **verilog-diagram 缺失**（它和本 skill 在同一个仓库 arch-reading-skills 里）：硬件结构图画不了。告诉用户：`npx skills add siliconhiker/arch-reading-skills -g -a claude-code`，同样等用户同意。
 - 用户都不装时改用手写 SVG 或 Mermaid 代码块，并在汇报里说明退回到了哪种画法。不影响找现成的图和写文字。
 
 ## 为什么要分关、每关都停下来
