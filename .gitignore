@@ -25,3 +25,6 @@ skills/_shared/user-config.local.json
 
 # Local design notes (superpowers specs / plans), not published
 docs/
+
+# Promo video source (Remotion project). Only the final mp4 in media/ is tracked.
+promo/
