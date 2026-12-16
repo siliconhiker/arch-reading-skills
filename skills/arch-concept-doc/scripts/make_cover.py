@@ -10,6 +10,9 @@ cover.json 写 "orientation": "landscape" 时出 4:3 横版（1440×1080）。
   stairs    台阶：从左到右是层级，每级叠的块数是该级累积的东西（协议层、监管层……）；
   timeline  时间轴：一条横线上按年份排开几个节点，适合"一件事怎么演变过来"。
 焦点（圈 / 台阶 / 节点）只能有一个，用 accent，其余用 muted。横版目前只支持 rings。
+
+接了个人网站时加 --figure（[--site <网站仓库>] 给一次就记住）：只画母题，存成 figure.svg，
+标题、副标题写进 cover.md，封面由网站统一画（见 scripts/site_cover.py）。
 """
 import json
 import math
@@ -236,10 +239,58 @@ svg{{width:100%;min-width:{w}px;display:block}}
 </svg></div></body></html>
 """
 
+FIGURE = """<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{desc}">
+<defs>
+<marker id="mm" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{muted}"/></marker>
+<marker id="ma" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="{accent}"/></marker>
+</defs>
+{body}
+</svg>
+"""
+
+
+def build_figure(c):
+    """只画母题（不要标题、点阵纸、页脚）：网站封面把它放进自己的版式里。"""
+    motif = c.get("motif", "rings")
+    if motif == "rings":
+        n = len(c["rings"])
+        r0 = 96 if n <= 3 else 80
+        step = 68 if n <= 3 else (262 - r0) / (n - 1)
+        radii = [r0 + step * i for i in range(n)]
+        side = round(2 * radii[-1] + 120)
+        return "\n".join(rings_svg(c, side / 2, side / 2 + 10, radii)), side, side + 20
+    W, H = 888, 520
+    return "\n".join((stairs_svg if motif == "stairs" else timeline_svg)(c, 0, 10, W, H - 20)), W, H
+
+
+def site_mode(cfg, out, site_arg):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import site_cover
+    site = site_cover.site_root(site_arg)
+    body, W, H = build_figure(cfg)
+    (out / "figure.svg").write_text(FIGURE.format(w=W, h=H, desc=escape(cfg["desc"]), muted=MUTED,
+                                                  accent=ACCENT, body=body), encoding="utf-8")
+    title, sub = "".join(cfg["title"]), "".join(cfg["subtitle"])
+    md = site_cover.write_cover_md(out, [
+        ("title", f"{title}：{sub}" if sub else title), ("section", "silicon"),
+        ("date", cfg.get("date", "")), ("cover_figure", "./figure.svg"), ("cover_xhs", "3:4")])
+    print(out / "figure.svg")
+    if not site:
+        print(f"没接网站：素材在 {out}，接上后跑 python3 <网站>/scripts/covers.py {md} --out {out} --png")
+        return
+    print(site_cover.render(site, md, out))
+
+
 if __name__ == "__main__":
-    cfg = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    out = Path(sys.argv[2])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    site_arg = next((sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--site" and i + 1 < len(sys.argv)), None)
+    args = [a for a in args if a != site_arg]
+    cfg = json.loads(Path(args[0]).read_text(encoding="utf-8"))
+    out = Path(args[1])
     out.mkdir(parents=True, exist_ok=True)
+    if "--figure" in sys.argv:
+        site_mode(cfg, out, site_arg)
+        sys.exit(0)
     build = build_landscape if cfg.get("orientation") == "landscape" else build_portrait
     if build is build_landscape and cfg.get("motif", "rings") != "rings":
         raise SystemExit("横版目前只支持 rings 母题；stairs / timeline 请用竖版")

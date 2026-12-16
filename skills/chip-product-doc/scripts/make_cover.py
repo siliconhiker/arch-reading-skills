@@ -11,6 +11,10 @@
   python3 scripts/make_cover.py <slug>/figs/cover/cover.json <slug>/figs/cover    # 生成 cover.html
   python3 _shared/scripts/export_cover.py <slug>/figs/cover/cover.html             # 导出 1242×1656 PNG
 字段说明见 references/COVER-STYLE.md，样例在 assets/cover-example/。
+
+接了个人网站时（工作流只出素材，网站统一画封面）：
+  python3 scripts/make_cover.py <slug>/figs/cover/cover.json <slug>/figs/cover --figure [--site <网站仓库>]
+  只画示意图 figure.svg、写 cover.md，再调网站的 scripts/covers.py 出 cover-site/xhs.png。
 """
 import json
 import sys
@@ -302,10 +306,60 @@ svg{{width:{w}px;height:{h}px;display:block}}
 </svg></body></html>
 """
 
+FIGURE = """<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{desc}">
+{body}
+</svg>
+"""
+
+
+def build_figure(c):
+    """只画示意图 + 编号说明（不要顶栏、标题、时间轴、页脚）：网站封面把它放进自己的版式里。"""
+    die = c["die"]
+    FW, FH = 888, 440
+    dx, dy, dw, dh = 0, 24, 470, FH - 48
+    frag, anchors = DIES[die.get("kind", "gpu")](dx, dy, dw, dh, die)
+    o = list(frag)
+    lx, ly = dw + 40, 60
+    step = (FH - 60 - ly) / max(len(die["notes"]) - 1, 1)
+    for i, n in enumerate(die["notes"]):
+        num, focal, at = CIRCLED[i], n.get("focal", False), n["at"]
+        ax, ay = (dx + at[0] * dw, dy + at[1] * dh) if isinstance(at, list) else anchors[at]
+        o.append(marker(ax, ay, num, focal))
+        yy = ly + i * step
+        o.append(t(lx, yy, f'{num} {n["tag"]}', 14, ACCENT if focal else SOFT, MONO, 600,
+                   extra=' letter-spacing="0.1em"'))
+        o.append(t(lx, yy + 32, n["text"], 22, INK, SANS, 500))
+    return "\n".join(o), FW, FH
+
+
+def site_mode(cfg, out, site_arg):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "_shared" / "scripts"))
+    import site_cover
+    site = site_cover.site_root(site_arg)
+    body, fw, fh = build_figure(cfg)
+    (out / "figure.svg").write_text(FIGURE.format(w=fw, h=fh, desc=escape(cfg["desc"]), body=body), encoding="utf-8")
+    s, no = cfg["series"], f'Ep{int(cfg["issue"]):03d}'
+    md = site_cover.write_cover_md(out, [
+        ("title", f'{s["name"]} {no}｜{"".join(cfg["title"])}'), ("section", "silicon"),
+        ("series", s["name"]), ("cover_no", no), ("date", cfg.get("date", "")),
+        ("cover_figure", "./figure.svg"), ("cover_xhs", "3:4")])
+    print(out / "figure.svg")
+    if not site:
+        print(f"没接网站：素材在 {out}，接上后跑 python3 <网站>/scripts/covers.py {md} --out {out} --png")
+        return
+    print(site_cover.render(site, md, out))
+
+
 if __name__ == "__main__":
-    cfg = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    out = Path(sys.argv[2])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    site_arg = next((sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--site" and i + 1 < len(sys.argv)), None)
+    args = [a for a in args if a != site_arg]
+    cfg = json.loads(Path(args[0]).read_text(encoding="utf-8"))
+    out = Path(args[1])
     out.mkdir(parents=True, exist_ok=True)
+    if "--figure" in sys.argv:
+        site_mode(cfg, out, site_arg)
+        sys.exit(0)
     html = PAGE.format(title=escape(cfg["series"]["name"] + " No." + str(cfg["issue"]) + " " + "".join(cfg["title"])),
                        desc=escape(cfg["desc"]), fonts=FONTS, paper=PAPER, w=W, h=H, body=build(cfg))
     (out / "cover.html").write_text(html, encoding="utf-8")

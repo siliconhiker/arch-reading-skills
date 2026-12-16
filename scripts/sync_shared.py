@@ -38,6 +38,7 @@ EXTRA_FILES = {
     CONCEPT / "assets" / "blurb-example.md": ("chip-product-doc",),
     CONCEPT / "scripts" / "check_refs.py": ("chip-product-doc",),
     CONCEPT / "scripts" / "export_cover.py": ("chip-product-doc",),
+    CONCEPT / "scripts" / "site_cover.py": ("chip-product-doc",),
     CONCEPT / "scripts" / "make_dd_example.py": ("chip-product-doc",),
 }
 # 个人配置和缓存不进副本。

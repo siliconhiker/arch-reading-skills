@@ -94,6 +94,12 @@ python3 _shared/scripts/export_cover.py <slug>/figs/cover/cover.html   # 1242×1
 
 生成后打开 PNG 自己看一遍：编号圆点有没有压住文字、时间轴标签有没有挤在一起、所有文字是否都在四周 96px 安全边距内。有问题改 `cover.json` 重出，不手改 PNG。
 
+**接了个人网站时（工作流只出素材，网站统一画封面）**：不再自己排整张封面，只画示意图：
+```bash
+python3 scripts/make_cover.py <slug>/figs/cover/cover.json <slug>/figs/cover --figure [--site <网站仓库根目录>]
+```
+它写出 `figure.svg`（只有示意图和编号说明，不画顶栏、时间轴、底部三问、标题、页脚）和 `cover.md`（标题、板块、系列名和期号 `Ep0NN`、`cover_figure`），再调网站的 `scripts/covers.py --png` 出 `cover-site.png`（网站 4:3）和 `cover-xhs.png`（小红书 3:4），发小红书用后者。`--site` 给一次就记在 `~/.config/arch-reading-skills/site.json`；没给过、也没记过，就照旧走上面的完整封面。网站那边的规则见网站仓库的 `docs/covers.md`。
+
 ## 5. 交付前自查（产品线通用，另加共用规范 J；用了 `references/shapes.md` 里某种写法时，参考它的专属自查）
 
 - [ ] 稿子按 `assets/article-template.md`：开头和结尾的必需块都在，交付前删掉了模板里的 HTML 注释。
