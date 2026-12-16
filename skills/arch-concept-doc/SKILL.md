@@ -70,6 +70,12 @@ python3 scripts/export_cover.py <topic>/figs/cover/cover.html   # 1242×1656 PNG
 ```
 `export_cover.py` 只依赖 Playwright + Chromium（`python3 -m pip install --user playwright && python3 -m playwright install chromium`；装不上就按「视觉规定摘要」用 diagram-design 手写 `cover.html` 导出，并在回复里说明封面没用生成器）。生成后打开 PNG 自己看一遍，再做一轮美化：文字有无溢出/重叠、圈上标签是否挤、留白是否均衡，有问题改 `cover.json` 重出，不手改 PNG。
 
+**接了个人网站时（工作流只出素材，网站统一画封面）**：不再自己排整张封面，只画母题：
+```bash
+python3 scripts/make_cover.py <topic>/figs/cover/cover.json <topic>/figs/cover --figure [--site <网站仓库根目录>]
+```
+它写出 `figure.svg`（只有母题，没有标题、点阵纸、页脚）和 `cover.md`（标题、板块、`cover_figure`），再调网站的 `scripts/covers.py --png` 出 `cover-site.png`（网站 4:3）和 `cover-xhs.png`（小红书 3:4），发小红书用后者。`--site` 给一次就记在 `~/.config/arch-reading-skills/site.json`；没给过、也没记过，就照旧走上面的完整封面。网站那边的规则见网站仓库的 `docs/covers.md`。
+
 `cover.json` 字段：
 | 字段 | 内容 |
 |---|---|

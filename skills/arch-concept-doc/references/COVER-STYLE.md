@@ -46,3 +46,7 @@ python3 scripts/export_cover.py <topic>/figs/cover/cover.html   # 导出 1242×1
 - 节点只用这几种样式：backend（白底、ink 描边）、input（muted 10% 底）、store（ink 5% 底）、external（ink 3% 底）、optional（虚线），focal 用 accent-tint 底加 accent 描边。
 - 连线一律走直角，不画斜线；快路径用 link `#2e5aa8`，慢路径和焦点用 accent 虚线，控制面用 muted 虚线。
 - 每张图最多两处 accent，图例放在底部横条。中文字号不小于 12px，正文节点用 13–14px。
+
+## 接了个人网站时
+
+`make_cover.py --figure` 只用到这份规范里画图的部分（配色、母题 / 示意图、编号），版式、字号、标题区交给网站的 `scripts/covers.py`。SVG 里的颜色要用上面配色表里的值（含 rgba 半透明），网站会把它们换成自己的颜色变量，夜间模式跟着变；别处的颜色会原样保留。

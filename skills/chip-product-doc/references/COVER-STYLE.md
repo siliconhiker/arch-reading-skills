@@ -55,3 +55,7 @@ python3 _shared/scripts/export_cover.py <slug>/figs/cover/cover.html   # 1242×1
 ## 新增芯片种类
 
 大多数情况用 `kind: blocks` 拼就够了。某种芯片会反复出现、值得一个现成画法时，再在 `scripts/make_cover.py` 里加一个 `die_xxx(x0, y0, w, h, d)`，返回 SVG 片段和 {区域名: 编号锚点}，登记进 `DIES`，`cover.json` 里写 `"kind": "xxx"`。版式其余部分不动。
+
+## 接了个人网站时
+
+`make_cover.py --figure` 只用到这份规范里画图的部分（配色、母题 / 示意图、编号），版式、字号、标题区交给网站的 `scripts/covers.py`。SVG 里的颜色要用上面配色表里的值（含 rgba 半透明），网站会把它们换成自己的颜色变量，夜间模式跟着变；别处的颜色会原样保留。
